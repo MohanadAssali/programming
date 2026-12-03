@@ -33,3 +33,19 @@ Sub newsheets2()
         wsheet.Name = Worksheets("data11").Cells(1, i).Value
     Next i
 End Sub
+
+
+
+                '  delete sheets
+
+Sub deletesheets()
+    Dim ws As Worksheet
+    
+    For Each ws In Worksheets
+        If ws.Name <> "data11" And ws.Name <> "copy11" Then
+            ws.Delete
+        End If
+    Next
+
+
+
