@@ -36,9 +36,11 @@ End Sub
 
 
 
+                
                 '  delete sheets
 
-Sub deletesheets()
+Sub deletesheets11()
+End Sub
     Dim ws As Worksheet
     
     For Each ws In Worksheets
@@ -46,6 +48,93 @@ Sub deletesheets()
             ws.Delete
         End If
     Next
+
+'' updated version of deletesheets11, stops excel delete messages
+Sub DeleteSheets12()
+Dim ws As Worksheet
+Application.DisplayAlerts = False
+For Each ws In Worksheets
+    If ws.Name <> "data11" And ws.Name <> "copy11" Then
+    ws.Delete
+End Sub
+
+
+
+End Sub
+
+             '  convert dates to excel date serial value
+Sub convertdates11()
+'    you can specify with this code -----  With Worksheets("copy11")
+Cells(3, 9).Value = DateAdd("s", Cells(3, 1), #1/1/1970#)
+
+End Sub
+
+
+' convert all Unix timestamps in column A to excel date serial values
+
+Sub convertdates12()
+    Dim ncolumns As Integer
+    Dim nrows As Integer
+    Dim i As Integer
+    Dim financialdatarange As Range
+
+    Set financialdatarange = Worksheets("copy11").Range("A1").CurrentRegion
+    ncolumns = financialdatarange.Columns.Count
+    nrows = financialdatarange.Rows.Count
+
+    For i = 3 To nrows
+    Cells(i, 1).Value = DateAdd("s", Cells(i, 1), #1/1/1970#)
+    Next i
+
+End Sub
+
+'' convertdates13 builds on convertdates12 by skipping cells in Column A that are already dates
+Sub convertdates13()
+    Dim nrows As Integer
+    Dim i As Integer
+    Dim financialdatarange As Range
+
+    Set financialdatarange = Worksheets("copy11").Range("A1").CurrentRegion
+    
+    nrows = financialdatarange.Rows.Count
+
+    For i = 3 To nrows
+    If VarType(Cells(i, 1).Value) <> 7 Then
+    Cells(i, 1).Value = DateAdd("s", Cells(i, 1), #1/1/1970#)
+   End If
+   
+   Next i
+
+End Sub
+
+
+'' combines all codes into one master code
+
+
+Sub convertdates14()
+    Dim nrows As Integer
+    Dim i As Integer
+    Dim ncolumns As Integer
+    Dim nrows As Integer
+    Dim financialdatarange As Range
+    Set financialdatarange = Worksheets("copy11").Range("A1").CurrentRegion
+
+    ncolumns = financialdatarange.Columns.Count
+    nrows = financialdatarange.Rows.Count
+
+    For i = 2 To ncolumns
+    Set wsheet = Worksheets.Add(After:=Worksheets(Worksheets.Count))
+    W.Sheet.Name = Worksheets("copy11").Cells(1, i).Value
+    Worksheets("copy11").Range(Cells(2, 1), Cells(nrows, 1)).Copy Worksheets("copy11").Range("A1")
+    Worksheets("copy11").Range(Cells(1, 2), Cells(nrows, 1)).Copy Worksheets("copy11").Range("B1")
+      Next i
+   End If
+   
+   Next i
+
+End Sub
+
+
 
 
 
