@@ -1,0 +1,51 @@
+
+ Option Explicit
+ 
+                'count rows and columns of a range
+ 
+Sub count_columns_rows()
+    Dim datarange As Range 'range is set of cells
+    Set datarange = Worksheets("data11").Range("A1").CurrentRegion 'current region ensures it looks at filled cells
+    Debug.Print "Number of Columns"; datarange.Columns.Count
+    Debug.Print "Number of Rows"; datarange.Rows.Count   '? ActiveSheet.Cells(1, Columns.Count).End(xlToLeft).Column
+End Sub
+
+                'duplicate a data sheet
+
+
+Sub copydatasheet()
+    Dim copydata As Worksheet
+    Dim financialdatarange As Range
+    Set financialdatarange = Worksheets("data11").Range("A2").CurrentRegion
+    Set copydata = Worksheets.Add(After:=Worksheets(Worksheets.Count))
+    copydata.Name = "copy11"
+    financialdatarange.Copy copydata.Range("A1")
+End Sub
+
+
+                'bold, size, font,italic for heading row
+                
+Sub format11()
+    With Worksheets("copy11").Range("A1:G1").Font
+        .Bold = True
+        .Size = 16
+        .Name = "Arial"
+        .Italic = True
+    End With
+End Sub
+
+                'colored fonts and background color cells of heading row
+
+Sub format12()
+    With Worksheets("copy11").Range("A1:G1").Font
+    .Bold = True
+    .Size = 16
+    .Name = "Arial"
+    .Italic = True
+    End With
+    Worksheets("copy11").Range("A1").Value = "Stocks"
+    With Worksheets("copy11")
+    .Range("A1:G1").Interior.Color = vbRed
+    .Range("B2:G2").Interior.ColorIndex = 20
+    End With
+End Sub
