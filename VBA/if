@@ -1,0 +1,51 @@
+Option Explicit
+
+                ' picks maximum value (we can make it minimum by replacing > with <
+                
+Function maxvalue(a As Double, b As Double) As Double
+    If a > b Then
+        maxvalue = a
+    Else
+        maxvalue = b
+    End If
+End Function
+
+                ' option payoff for call and put
+
+Function optionpayoff11(s As Double, k As Double, optiontype As String) As Double
+    If optiontype = "Call" Then
+        If s > k Then
+            optionpayoff11 = s - k
+        Else
+            optionpayoff11 = 0
+        End If
+        
+        Else ' It means it's a "Put"
+        If s < k Then
+            optionpayoff11 = k - s
+        Else
+            optionpayoff11 = 0
+        End If
+        
+    End If
+    
+End Function
+
+
+
+                '  expiration payoff of a call or put option given spot price s, strike price k, and option type
+                
+                
+Function optionpayoff12_test(s As Double, k As Double, optiontype As String) As Double
+    optiontype = UCase(Trim(optiontype)) ' Removing white space and converting upper cases
+    
+    If optiontype <> "call" And optiontype <> "put" Then
+        MsgBox ("Use 'call' or 'put'")
+    Else
+        If optiontype = "call" Then
+            optionpayoff12_test = maxvalue(s - k, 0)
+        Else ' It means it's a "put"
+            optionpayoff12_test = maxvalue(k - s, 0)
+        End If
+    End If
+End Function
