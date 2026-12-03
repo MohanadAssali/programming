@@ -1,0 +1,26 @@
+               ''''''@@@@@@@@@@@''''''
+                ''''''record data''''''
+                ''''''@@@@@@@@@@@''''''
+
+Sub recordmacro1()
+    ActiveCell.FormulaR1C1 = "1"
+    Range("L6").Select
+    ActiveCell.FormulaR1C1 = "2"
+    Range("L7").Select
+End Sub
+                ''''''@@@@@@@@@@@''''''
+                ''''''functions''''''
+                ''''''@@@@@@@@@@@''''''
+
+                ' hello
+
+ Sub messagebox()
+   MsgBox ("Hello")
+End Sub
+
+
+                ' private hello
+
+Sub MyfirstMacroV2()
+   Debug.Print ("Hello")
+End Sub
