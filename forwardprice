@@ -1,0 +1,29 @@
+                ' forward price
+
+Function forwardprice(s, r, t)
+    forwardprice = s * Exp(r * t)
+End Function
+
+
+
+                ' Converts a discrete-time discount rate to a continuous-time rate
+
+Function DisCont(r_dis As Double) As Double
+    r_dis = InputBox("Give the Discrete rate:")
+    DisCont = Log(1 + r_dis)
+    MsgBox (DiscreteToContinuous)
+End Function
+
+
+                'Exercise or Don't Exercise the Call Option
+
+Function exercise_not(s As Double, K As Double) As String
+  If s > K Then
+    exercise_not = "Exercise the Call Option"
+   Else
+    exercise_not = "Dont Exercise the Call Option"
+   End If
+ End Function
+ 
+ 
+ 
