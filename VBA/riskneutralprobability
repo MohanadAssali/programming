@@ -1,0 +1,9 @@
+Function RNP(r As Double, sigma As Double, T As Double, N As Integer) As Double
+    Dim dt As Double
+    Dim u As Double
+    Dim d As Double
+    dt = T / N
+    u = Exp(sigma * Sqr(dt))
+    d = 1 / u
+    RNP = (Exp(r * dt) - d) / (u - d)
+End Function
