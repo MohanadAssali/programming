@@ -1,0 +1,37 @@
+    """Compute static-weight portfolio return series from simple asset returns."""
+    
+    def portfolio_returns(weights: np.ndarray, simple_returns: pd.DataFrame) -> pd.Series:
+    w = np.asarray(weights, dtype=float)
+    w = w / np.sum(w)
+    return simple_returns.values @ w
+
+    """Return annualized return, volatility, Sharpe, and max drawdown."""
+    
+def performance_summary(
+    returns: pd.Series,
+    periods_per_year: int = 252,
+    rf_annual: float = 0.0,
+) -> dict[str, float]:
+    r = returns.dropna()
+    rf_per_period = (1.0 + rf_annual) ** (1.0 / periods_per_year) - 1.0
+    excess = r - rf_per_period
+
+    ann_return = float(np.mean(r) * periods_per_year)
+    ann_vol = float(np.std(r, ddof=1) * np.sqrt(periods_per_year))
+    sharpe = float(
+        (np.mean(excess) / np.std(excess, ddof=1)) * np.sqrt(periods_per_year)
+        if np.std(excess, ddof=1) > 0
+        else np.nan
+    )
+
+    wealth = (1.0 + r).cumprod()
+    running_max = wealth.cummax()
+    drawdown = (wealth - running_max) / running_max
+    max_dd = float(drawdown.min())
+
+    return {
+        "ann_return": ann_return,
+        "ann_vol": ann_vol,
+        "sharpe": sharpe,
+        "max_drawdown": max_dd,
+    }
