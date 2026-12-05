@@ -1,2 +1,6 @@
 TITLE: Function rnp(r As Double, sg As Double, t As Double, n As Double) As Double ' rate, sigma, time, number of steps
 DIMS:    Dim u As Double, d As Double
+
+
+
+end: end function or sub
