@@ -1,0 +1,28 @@
+' AssetTree
+
+Sub Bion12tree()
+
+Dim bion12tree_rows, bion12tree_columns As Integer
+Dim s, r, dt, u, d, sg As Double
+
+bion12tree_rows = 5
+bion12tree_columns = 5
+s = 80
+t = 0.5
+sg = 0.2
+n = 5
+dt = t / n
+u = Exp(sg * Sqr(dt))
+d = 1 / u
+
+
+Worksheets("bion12s").Cells.Clear ' clear excel sheet
+Worksheets("bion12s").Cells(1, 1) = s
+
+'fill the matrix
+For i = 1 To n + 1
+        For j = 1 To i
+        Worksheets("bion12s").Cells(j, i) = s * (u ^ (i - j)) * (d ^ (j - 1)) ' clear excel sheet
+        Next j
+    Next i
+End Sub
