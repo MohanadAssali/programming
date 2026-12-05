@@ -1,0 +1,26 @@
+'''' Option Explicit
+           
+    ' Bionomial one step model
+    
+Function bion(s As Double, k As Double, r As Double, sg As Double, t As Double, n As Integer, optiontype As String) As Double ' 7 inputs
+    Dim u As Double, d As Double, disr As Double, p As Double
+    Dim cu As Double, cd As Double, pu As Double, pd As Double
+    ''''''''
+    disr = Exp(-r * t)
+    u = Exp(sg * Sqr(t))
+    d = 1 / u
+    p = (Exp(r * t) - d) / (u - d)
+    
+    If optiontype = "call" Then
+        cu = WorksheetFunction.Max(s * u - k, 0)
+        cd = WorksheetFunction.Max(s * d - k, 0)
+        bion = disr * (p * cu + (1 - p) * cd)
+    Else ' means it's a put
+        pu = WorksheetFunction.Max(k - s * u, 0)
+        pd = WorksheetFunction.Max(k - s * d, 0)
+        bion = disr * (p * pu + (1 - p) * pd)
+    End If
+    
+    '''''''''
+End Function
+                
