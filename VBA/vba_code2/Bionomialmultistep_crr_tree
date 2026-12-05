@@ -1,4 +1,25 @@
-' AssetTree
+
+' Bionomial multi step model --- ' Create a multi step model sheet on excel as well
+
+'' Create a sheet (mine is called bion12s)
+
+''' Fill a Matrix
+
+Sub bion12()
+
+bion12_rows = 4
+bion12_cols = 5
+
+For i = 1 To bion12_cols
+        For j = 1 To bion12_rows
+        Worksheets("bion12s").Cells(j, i) = i
+        Next j
+    Next i
+End Sub
+
+
+''Create the Tree
+
 
 Sub Bion12tree()
 
