@@ -3,7 +3,7 @@ Option Explicit
 
 
 ' Option explicit declares every variable with dim before using it.
-' we simply use the formula we learned earlier and it's also mentioned in the question
+' we simply use the formula 
 
 ' I will denote it as bsm for simplicity reasons.
 ' I will write it like this bsm(s,k,rf,sig,t)
