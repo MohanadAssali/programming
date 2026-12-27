@@ -1,1 +1,37 @@
 
+Option Explicit
+
+
+' Option explicit declares every variable with dim before using it.
+' we simply use the formula we learned earlier and it's also mentioned in the question
+
+' I will denote it as bsm for simplicity reasons.
+' I will write it like this bsm(s,k,rf,sig,t)
+' In this case, s is the stock price, k is strike, rf is risk free rate, sig is volatility, t is time.
+
+
+'step1 we can start by declaring them as double. e.g. double includes decimals, long is whole numbers, integer includes negatives
+
+Function bsm(s As Double, k As Double, rf As Double, sig As Double, t As Double) As Double
+
+' we know dim the other components (dis is discount, int is intristic value)
+' note that because we used option explicit, each one need to be declared before usage and that's why option explicit is vital.
+' post error note: ' i initially added int for intristic, but after receiving an error, i discovered it's reserved for VBA. so i will use inr for instristic
+
+Dim d1  As Double, d2 As Double, dis As Double, inr As Double, sqt As Double
+
+' this is the simple continious discounting factor formula we used in our classes.
+dis = Exp(-rf * t)
+' We add the other formulas in the same way.
+sqt = sqr(t)
+d1 = (Log(s / k) + (rf + 0.5 * sig * sig) * t) / (sig * sqt)
+d2 = d1 - sig * sqt
+
+' this is the C formula
+' Application.WorksheetFunction.NormSDist() is excel-built in standard normal cumulative distribution function to compute d1 or d2
+' s, k, d1, d2, dis and now we compute n(d1), n(d2) using it.
+bsm = s * Application.WorksheetFunction.NormSDist(d1) - k * dis * Application.WorksheetFunction.NormSDist(d2)
+
+
+' i tried to run it with sqr but it didn't work. because it mirrors excel in built in function, so i reverted to sqt
+End Function
