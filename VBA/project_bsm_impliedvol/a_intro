@@ -1,0 +1,8 @@
+'Workflow Notes
+
+'1 When mentioned, hierarchical numbering will be used to faciliate review
+'2 Notes will be used heavily follow codes to demonstrate my understanding of the material. Clean code will follow in a seperate file. Doing this, i believe makes me better at VBA.
+'3 Option Explicit is added at start of each code
+'4 for all symbols i will use small capital letters (e.g s,k,g) for consistency reasoning
+'5 if a name requires more letters then a max of 3 letters will be used (e.g. sig for sigma)
+'6 3 letter names can be expanded in hierachical numbering (e.g. sig1, sig11, sig21, etc.)
