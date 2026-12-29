@@ -1,5 +1,3 @@
-i reorganized the names, the codes were orignally added in january-april
-
 - US Companies Data Scraping
 - Data Chart Visualization (Line or Candlestick Chart)
 - Correlation Heatmap
