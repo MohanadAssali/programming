@@ -1,0 +1,12 @@
+'this is not a clean code, i will include manny comments, i will follow up with one seperate clean code in the end of the project'
+'this is the first step, we just set working directories and you can add
+getwd()
+setwd(" Set your wd here") 
+dir.create("r_project1")    'create the directory here (file in your documents file)'
+setwd("C:/Users/Documents/r_project1")   'set the new wd here'
+
+
+
+
+
+
